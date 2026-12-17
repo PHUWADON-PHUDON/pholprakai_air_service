@@ -28,8 +28,6 @@ type FormValues = {
   seer: string;
   priceDefault: string;
   priceInstall: string;
-  stock: string;
-  isOutOfStock: boolean;
   installWarranty: string;
   compressorWarrantyYears: string;
   sparePartWarrantyYears: string;
@@ -79,8 +77,6 @@ function initialValues(model?: AirModel): FormValues {
     seer: model?.seer.toFixed(2) ?? "",
     priceDefault: model?.priceDefault.toFixed(2) ?? "",
     priceInstall: model?.priceInstall.toFixed(2) ?? "",
-    stock: model?.stock?.toString() ?? "0",
-    isOutOfStock: model?.isOutOfStock ?? false,
     installWarranty: model?.installWarranty.toString() ?? "",
     compressorWarrantyYears: model ? (model.compressorWarranty / DAYS_PER_YEAR).toString() : "",
     sparePartWarrantyYears: model ? (model.sparePartWarranty / DAYS_PER_YEAR).toString() : "",
@@ -194,8 +190,6 @@ function AirModelFields({ model, brands, systems }: { model?: AirModel; brands: 
         seer: values.seer,
         priceDefault: values.priceDefault,
         priceInstall: values.priceInstall,
-        stock: Number(values.stock),
-        isOutOfStock: values.isOutOfStock,
         installWarranty: Number(values.installWarranty),
         compressorWarranty: Math.round(Number(values.compressorWarrantyYears) * DAYS_PER_YEAR),
         sparePartWarranty: Math.round(Number(values.sparePartWarrantyYears) * DAYS_PER_YEAR),
@@ -329,20 +323,6 @@ function AirModelFields({ model, brands, systems }: { model?: AirModel; brands: 
             <label htmlFor="air-warranty-parts" className="mb-1.5 block text-sm font-bold text-[#33434e]">รับประกันอะไหล่ (ปี)</label>
             <input id="air-warranty-parts" type="number" min="0" max={MAX_WARRANTY_YEARS} step="any" value={values.sparePartWarrantyYears} onChange={(event) => setField("sparePartWarrantyYears", event.target.value)} required className={inputClass} />
           </div>
-        </div>
-      </fieldset>
-
-      <fieldset className="border-t border-[#dce4e9] pt-6">
-        <legend className="text-base font-bold text-[#1f303b]">สต็อกสินค้า</legend>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="air-stock" className="mb-1.5 block text-sm font-bold text-[#33434e]">จำนวนสต็อก (เครื่อง)</label>
-            <input id="air-stock" type="number" min="0" max="2147483647" step="1" value={values.stock} onChange={(event) => setField("stock", event.target.value)} required className={inputClass} />
-          </div>
-          <label htmlFor="air-out-of-stock" className="flex items-center gap-2 text-sm font-bold text-[#33434e]">
-            <input id="air-out-of-stock" type="checkbox" checked={values.isOutOfStock} onChange={(event) => setField("isOutOfStock", event.target.checked)} className="size-4 accent-[#327db4]" />
-            สินค้าหมด
-          </label>
         </div>
       </fieldset>
 
