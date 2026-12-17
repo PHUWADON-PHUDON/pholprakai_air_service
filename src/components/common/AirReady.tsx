@@ -98,13 +98,7 @@ function ProductCard({ item, onOpen }: { item: CatalogItem; onOpen: () => void }
 
   return (
     <article className="relative">
-      <p className={`
-        absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden w-full font-bold text-white text-[20px] p-[5px_10px] text-center z-1 bg-gray-500/90
-        ${item.isOutOfStock ? "!block":item.stock <= 0 && "!block"}
-        `}>
-        สินค้าหมด
-      </p>
-      <div className={`${item.isOutOfStock ? "grayscale":item.stock <= 0 && "grayscale"}`}>
+      <div>
         <div className="relative flex min-w-0 w-full aspect-square flex-col p-1.5 sm:p-2 overflow-hidden rounded-[8px] border-2 border-[#dedede] text-[#373737] transition-colors hover:border-[#75a4bd]">
           <div
             aria-hidden="true"
@@ -312,9 +306,6 @@ function ProductDetail({ item, onClose }: { item: CatalogItem; onClose: () => vo
         <div className="min-w-0 md:min-h-0 md:overflow-y-auto md:overscroll-contain p-5 md:pl-0">
           <div>
             <p className="text-sm font-semibold text-[#3988c2]">{item.brandName} · {item.systemName}</p>
-            <p className="text-[20px] text-red-500 font-bold">
-              {item.isOutOfStock ? "สินค้าหมด":item.stock <= 0 && "สินค้าหมด"}
-            </p>
           </div>
           <h2 id="air-detail-title" className="mt-2 text-xl font-bold leading-snug [overflow-wrap:anywhere] sm:text-2xl">
             {item.name}
@@ -359,7 +350,6 @@ function ProductDetail({ item, onClose }: { item: CatalogItem; onClose: () => vo
                 <dd className="text-right font-semibold">{days > 0 ? formatWarranty(days) : "ยังไม่ระบุ"}</dd>
               </div>
             ))}
-            <div className="flex justify-between gap-4 py-2"><dt className="text-[#64727b]">สินค้าในคลัง</dt><dd className="text-right font-semibold">{item.isOutOfStock ? "0":item.stock <= 0 ? "0":item.stock} เครื่อง</dd></div>
           </dl>
         </div>
       </div>
